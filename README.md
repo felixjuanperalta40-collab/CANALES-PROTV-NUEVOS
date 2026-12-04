@@ -34,3 +34,7 @@ La app incorpora páginas/reproductores de los proveedores para:
 
 
 Nota técnica: en HLS/MP4 los errores fatales avanzan a la siguiente fuente configurada. En iframe, los navegadores ocultan a la app los errores internos de páginas externas por seguridad; por ello no es posible garantizar detección automática de reproducción ni fallback fiable si el sitio bloquea la inserción.
+
+
+## Corrección de pantalla negra / placeholder
+Se corrigió el CSS para que `[hidden]` siempre oculte el mensaje de espera y no quede superpuesto al iframe o video. El reproductor ocupa toda el área de pantalla.

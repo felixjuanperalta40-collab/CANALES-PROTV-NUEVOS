@@ -13,3 +13,10 @@
 .channel-card{min-height:72px}
 .channel-logo{font-weight:900;letter-spacing:-.04em;color:#e9fff7;border:1px solid #3c8e78}
 .channel-card:focus-visible,.priority-item:focus-visible{outline:2px solid #54dfaa;outline-offset:2px}
+
+/* Corrección crítica: hidden debe prevalecer sobre estilos del reproductor */
+[hidden]{display:none !important}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;z-index:1;background:#000}
+.screen video{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.screen-placeholder{z-index:2;pointer-events:none}
+.screen-error{z-index:3}
