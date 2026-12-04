@@ -1,76 +1,32 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07111f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081426">
 <title>TV ECUADOR PRO</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="brand-mark">EC</span><div><b>TV ECUADOR PRO</b><small>Televisión ecuatoriana en un solo lugar</small></div></div>
-  <div class="top-actions"><span class="live-dot"></span><span>DIRECTORIO EN VIVO</span><button id="installHelp" class="ghost">Publicar en GitHub</button></div>
-</header>
+<header><div class="brand"><span class="live-dot"></span><div><b>TV ECUADOR PRO</b><small>Televisión ecuatoriana · reproductor interno</small></div></div><button id="scanBtn" class="secondary">↻ Buscar señales</button></header>
 <main>
-  <section class="hero">
-    <div><p class="eyebrow">TU TELEVISIÓN ECUATORIANA</p><h1>Todos tus canales.<br><em>Un solo reproductor.</em></h1>
-    <p class="sub">Reproducción integrada: prueba fuentes compatibles sin enviarte a páginas externas.</p></div>
-    <div class="hero-chip">🇪🇨 ECUADOR</div>
-  </section>
-  <section class="player-layout">
-    <div class="player-card">
-      <div class="player-head"><div><span class="live-pill">● EN VIVO</span><h2 id="playingTitle">Selecciona un canal</h2><p id="playingStatus">Elige una señal de la lista para comenzar.</p></div><button id="fullscreenBtn" class="icon-btn" title="Pantalla completa">⛶</button></div>
-      <div class="screen" id="screen">
-        <video id="video" controls playsinline autoplay></video>
-        <iframe id="frame" title="Reproductor integrado" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen hidden></iframe>
-        <div class="screen-placeholder" id="placeholder"><div class="tv-icon">▣</div><b>TV ECUADOR PRO</b><span>Selecciona un canal para reproducir</span></div>
-        <div class="screen-error" id="screenError" hidden></div>
-      </div>
-      <div class="player-foot"><span id="sourceLabel">Fuente: ninguna</span><button id="retryBtn" class="small-btn">↻ Reintentar</button></div>
-    </div>
-    <aside class="side-card">
-      <div class="side-title"><div><h3>Canales prioritarios</h3><p>Acceso rápido</p></div><span class="flag">🇪🇨</span></div>
-      <div id="priorityList" class="priority-list"></div>
-      <div class="tip">Las señales solo reproducen si el proveedor permite acceso desde esta aplicación.</div>
-    </aside>
-  </section>
-  <section class="channels-section">
-    <div class="section-heading"><div><p class="eyebrow">PROGRAMACIÓN DISPONIBLE</p><h2>Canales de Ecuador</h2><p>El catálogo incluye canales nacionales y regionales. Añade fuentes compatibles cuando las tengas.</p></div>
-      <div class="tools"><input id="search" type="search" placeholder="Buscar canal…"><button id="addChannel" class="primary">＋ Agregar fuente</button></div>
-    </div>
-    <div class="filters" id="filters"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="priority">Prioritarios</button><button class="filter" data-filter="national">Nacionales</button><button class="filter" data-filter="regional">Regionales</button><button class="filter" data-filter="custom">Mis fuentes</button></div>
-    <div id="channelGrid" class="channel-grid"></div>
-  </section>
-  <section class="help-grid">
-    <article><span class="help-icon">↗</span><h3>Fuentes públicas</h3><p>Se pueden agregar enlaces HLS (.m3u8), MP4 y páginas que permitan inserción mediante iframe.</p></article>
-    <article><span class="help-icon">⟳</span><h3>Recuperación</h3><p>El reproductor intenta recuperar errores de transmisión. Si la fuente está caída o bloqueada, necesitarás otra fuente.</p></article>
-    <article><span class="help-icon">＋</span><h3>Tu lista</h3><p>Las fuentes que agregues se guardan en este navegador. Puedes importar una lista M3U desde tu dispositivo.</p></article>
-  </section>
-  <footer>TV ECUADOR PRO · Proyecto independiente. No está afiliado a las emisoras. Las marcas pertenecen a sus respectivos titulares.</footer>
+<section class="player-card">
+  <div class="screen-wrap">
+    <video id="video" controls playsinline autoplay></video>
+    <div id="placeholder"><div class="playmark">▶</div><b>Selecciona un canal</b><small>La señal se reproduce aquí, dentro de la aplicación</small></div>
+    <div id="busy" hidden>Conectando con la señal…</div>
+  </div>
+  <div class="now"><div><b id="nowName">Sin canal seleccionado</b><small id="status">Listo para reproducir</small></div><button id="retryBtn" class="secondary">Reintentar</button><button id="fullBtn" class="secondary">⛶</button></div>
+  <div id="notice" role="status"></div>
+</section>
+<section class="tools">
+  <input id="filter" type="search" placeholder="Buscar canal…">
+  <button id="importBtn" class="secondary">Importar M3U</button><input id="m3uFile" type="file" accept=".m3u,.m3u8,text/plain" hidden>
+  <button id="addBtn" class="secondary">＋ Agregar señal</button>
+</section>
+<section><div class="section-head"><h2>Canales</h2><span id="count"></span></div><div id="channels" class="channels"></div></section>
+<section class="source-info"><b>Buscador de señales</b><p id="scanStatus">Fuentes listas. Pulsa “Buscar señales” para consultar listas públicas y actualizar el catálogo.</p><small>La app prueba la reproducción en el navegador. Un enlace puede estar caído, restringido por región, sin CORS o no autorizado para inserción.</small></section>
 </main>
-
-<dialog id="sourceDialog">
-  <form method="dialog" id="sourceForm">
-    <div class="dialog-head"><div><p class="eyebrow">CONFIGURACIÓN</p><h2>Agregar fuente de canal</h2></div><button class="close" value="cancel" aria-label="Cerrar">×</button></div>
-    <label>Canal<select id="channelSelect" required></select></label>
-    <label>Nombre de la fuente<input id="sourceName" placeholder="Ej. Señal pública 1" required></label>
-    <label>URL de reproducción o página<input id="sourceUrl" type="url" placeholder="https://servidor/stream.m3u8" required></label>
-    <label>Tipo<select id="sourceType"><option value="auto">Detectar automáticamente</option><option value="hls">HLS (.m3u8)</option><option value="mp4">MP4</option><option value="iframe">Página insertable (iframe)</option></select></label>
-    <p class="form-note">Agrega únicamente señales que tengas derecho a utilizar. No se pueden saltar DRM, inicios de sesión, geobloqueos ni restricciones del servidor.</p>
-    <button class="primary full" id="saveSource" value="default">Guardar fuente</button>
-  </form>
-</dialog>
-<dialog id="importDialog">
- <form method="dialog"><div class="dialog-head"><h2>Importar lista M3U</h2><button class="close" value="cancel">×</button></div>
- <p class="form-note">Selecciona un archivo .m3u o .m3u8. Se importarán nombres y enlaces encontrados; verifica que tengas autorización para reproducirlos.</p>
- <input type="file" id="m3uFile" accept=".m3u,.m3u8,text/plain">
- <button id="importBtn" class="primary full" value="default">Importar lista</button></form>
-</dialog>
-<dialog id="helpDialog"><form method="dialog"><div class="dialog-head"><h2>Publicar en GitHub Pages</h2><button class="close" value="cancel">×</button></div>
-<ol><li>Descarga y descomprime el ZIP.</li><li>Crea un repositorio público en GitHub.</li><li>Sube <b>index.html</b>, <b>styles.css</b> y <b>app.js</b> a la raíz.</li><li>En Settings → Pages, elige Deploy from a branch, rama <b>main</b> y carpeta <b>/(root)</b>.</li><li>Guarda y espera la URL que GitHub Pages te mostrará.</li></ol><p class="form-note">GitHub Pages aloja la interfaz estática; no funciona como servidor retransmisor ni elimina bloqueos CORS o DRM.</p></form></dialog>
+<dialog id="addDialog"><form id="addForm" method="dialog"><h3>Agregar una señal</h3><label>Nombre<input id="customName" required placeholder="Nombre del canal"></label><label>Dirección M3U8<input id="customUrl" required type="url" placeholder="https://servidor/canal.m3u8"></label><div class="dialog-actions"><button type="button" id="cancelAdd" class="secondary">Cancelar</button><button class="primary" type="submit">Guardar</button></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script src="app.js"></script>
 </body></html>
